@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package hospital.closeddate;
+option java_package = "kr.smartdoctor.api.hospitalapplication.grpc";
+option java_multiple_files = true;
+
+message ListClosedDatesRequest {
+    string organizationId = 1;
+    string startDate = 2;
+    string endDate = 3;
+    string userId = 4;
+    string departmentCode = 5;
+}
+
+message ClosedDate {
+    int32 seqNo = 1;
+    string userId = 2;
+    string departmentCode = 3;
+    string date = 4;
+    string startTime = 5;
+    string endTime = 6;
+}
+
+message ListClosedDatesResponse {
+    repeated ClosedDate closedDates = 1;
+}
+
+service ClosedDateService {
+    rpc ListClosedDates(ListClosedDatesRequest) returns (ListClosedDatesResponse);
+}
